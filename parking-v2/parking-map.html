@@ -444,13 +444,15 @@ if(window.parent===window){
 }
 </script>
 <script>
-// Export current map geometry and status, without resident personal information.
+// Export current map geometry and staff-visible parking records.
 async function exportLotsPDF(keys){
  if(!window.jerichoRole)return;
  const buttons=[$('downloadLot'),$('downloadAllLots')];
  buttons.forEach(b=>b.disabled=true);
  try{
   if(!window.jspdf){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js';script.onload=resolve;script.onerror=()=>reject(Error('PDF library could not load'));document.head.appendChild(script)})}
+  // Snapshot the staff-visible state for a consistent export.
+  const snapshot=Object.fromEntries(keys.flatMap(idsFor).map(id=>[id,{label:displayName(id),status:recordStatus(id),type:spotTypeLabel(id),record:{...(records[id]||{}),...(typeof pendingRequests[id]==='object'&&pendingRequests[id]!==null?pendingRequests[id]:{})}}]));
   const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'letter'});
   for(const [i,k] of keys.entries()){
    const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=2896;
@@ -467,6 +469,30 @@ async function exportLotsPDF(keys){
    pdf.setFontSize(10);pdf.text(idsFor(k).filter(id=>!isUnavailable(id)).length+' available / '+idsFor(k).length+' spaces',12,21);
    pdf.addImage(canvas.toDataURL('image/jpeg',.94),'JPEG',25,26,166,234.73);
    pdf.setFontSize(8);pdf.text('Green: available | Red: unavailable | Yellow: pending | Blue: handicap',12,267);pdf.text('Purple: visitor | Orange: reserved | Red border: unavailable',12,272);
+   const widths=[28,27,44,22,35,35];
+   const headers=['Spot / type','Status','Resident','Apt #','License plate','Sticker #'];
+   let y=0;
+   function tablePage(){
+    pdf.addPage();pdf.setTextColor(25,55,95);pdf.setFontSize(16);pdf.text('Jericho Residences | Lot '+lotName(k),12,15);
+    pdf.setFontSize(9);pdf.text('Parking space details - confidential staff use',12,22);
+    pdf.text('Exported '+new Date().toLocaleString(),12,28);
+    y=34;let x=12;pdf.setFontSize(8);pdf.setFont('helvetica','bold');
+    headers.forEach((h,j)=>{pdf.setFillColor(230,237,247);pdf.rect(x,y,widths[j],8,'F');pdf.text(h,x+2,y+5);x+=widths[j]});
+    y+=8;pdf.setFont('helvetica','normal');pdf.setTextColor(30,40,55);
+   }
+   tablePage();
+   for(const [n,id] of idsFor(k).entries()){
+    const a=snapshot[id],r=a.record;
+    const vals=[a.label+' / '+a.type,a.status,r.name||r.resident_name,r.apartment||r.apartment_number,r.plate||r.license_plate,r.sticker||r.sticker_number];
+    const lines=vals.map((v,j)=>pdf.splitTextToSize(String(v||'-'),widths[j]-4));
+    const h=Math.max(8,...lines.map(l=>l.length*3.5+4));
+    if(y+h>264)tablePage();
+    let x=12;pdf.setFontSize(8);
+    lines.forEach((l,j)=>{pdf.setFillColor(...(n%2?[244,247,251]:[255,255,255]));pdf.rect(x,y,widths[j],h,'F');pdf.text(l,x+2,y+4);x+=widths[j]});
+    y+=h;
+   }
+   pdf.setFontSize(8);pdf.text('Missing fields are not available in the current dashboard data.',12,272);
+
   }
   pdf.save(keys.length===1?'Jericho-Lot-'+lotName(keys[0])+'.pdf':'Jericho-All-Parking-Lots.pdf');
  }catch(e){alert('PDF export failed: '+e.message)}finally{buttons.forEach(b=>b.disabled=false)}
