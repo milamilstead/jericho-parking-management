@@ -119,7 +119,7 @@ button:hover,.navButton:hover,.toolbar button:hover{background:#edf4fc!important
 .spot.type-visitor{background:#9333ea;border-color:#d8b4fe;color:#fff}
 .spot.type-reserved{background:#d97706;border-color:#fcd34d;color:#fff}
 .spot.type-handicap.unavailable,.spot.type-visitor.unavailable,.spot.type-reserved.unavailable{outline:3px dashed #dc2626;outline-offset:-5px}
-</style></head><body><div id="authGate" role="status" style="position:fixed;inset:0;z-index:10000;background:#f8fafc;display:grid;place-items:center;color:#173f80;font:600 17px system-ui;text-align:center;padding:24px">Checking staff access…</div><main class="shell"><header class="top"><img class="brandLogo" src="jericho-logo.png" alt="Jericho Residences logo"><div><span class="tag">CONNECTED STAFF PARKING MAP</span><h1>Jericho Residences <span style="color:#9ecbff">Parking</span></h1><p class="muted">Updated property map and five individual parking lots</p></div><div class="headerActions"><div><div class="muted">AVAILABLE SPACES</div><div id="globalAvailable" class="availableNumber">278</div></div><button id="downloadRegister" class="navButton">Download Parking Register PDF</button><button id="downloadAllLots" class="navButton">Print All Parking Maps</button><button id="searchTab" class="navButton">⌕ Search</button></div></header><section id="searchPanel" class="panel hidden"><div class="top"><h2>Search parking assignments</h2><button id="closeSearch" class="navButton">Close</button></div><p class="note">Search by resident name, apartment number, license plate, or spot label. Results use this browser’s preview records.</p><input id="searchInput" class="searchInput" placeholder="Enter resident name or apartment #" autocomplete="off"><div id="searchResults" class="searchResults"></div></section><section class="stats" id="stats"></section><div class="layout" id="parkingLayout"><section class="panel"><div class="top"><h2 id="maptitle">Property overview</h2><button class="link hidden" id="back">← Property overview</button></div><p class="note" id="mapnote">Select a lot from the map or the cards above.</p><div id="mapview" class="overview"><img src="IMG_0471.jpeg" alt="User-provided property overview diagram"><button class="pin" style="left:49%;top:10%" data-lot="100">Lot 100</button><button class="pin" style="left:14%;top:40%" data-lot="200">Lot 200A</button><button class="pin" style="left:13%;top:60%" data-lot="300">Lot 300</button><button class="pin" style="left:15%;top:73%" data-lot="400">Lot 200B</button><button class="pin" style="left:48%;top:76%" data-lot="500">Lot 400</button></div><div id="diagramScroller" class="diagramScroller hidden" aria-label="Interactive parking map"><div class="diagramCanvas" id="diagramCanvas"><img class="diagram" id="lotimg" alt="Parking lot detail diagram"><svg id="spotOverlay" viewBox="0 0 1024 1448" preserveAspectRatio="none" aria-label="Clickable parking stalls"></svg></div></div><div class="mapControls hidden" id="zoomControls">
+</style></head><body><div id="authGate" role="status" style="position:fixed;inset:0;z-index:10000;background:#f8fafc;display:grid;place-items:center;color:#173f80;font:600 17px system-ui;text-align:center;padding:24px">Checking staff access…</div><main class="shell"><header class="top"><img class="brandLogo" src="jericho-logo.png" alt="Jericho Residences logo"><div><span class="tag">CONNECTED STAFF PARKING MAP</span><h1>Jericho Residences <span style="color:#9ecbff">Parking</span></h1><p class="muted">Updated property map and five individual parking lots</p></div><div class="headerActions"><div><div class="muted">AVAILABLE SPACES</div><div id="globalAvailable" class="availableNumber">278</div></div><button id="downloadRegister" class="navButton">Download Parking Register PDF</button><button id="downloadAllLots" class="navButton">Print All Parking Maps</button><button id="searchTab" class="navButton">⌕ Search</button></div></header><section id="searchPanel" class="panel hidden"><div class="top"><h2>Search parking assignments</h2><button id="closeSearch" class="navButton">Close</button></div><p class="note">Search by current or old space number, resident name, apartment number, license plate, or sticker number.</p><input id="searchInput" class="searchInput" placeholder="Enter old/current space #, name, apartment, plate or sticker" autocomplete="off"><div id="searchResults" class="searchResults"></div></section><section class="stats" id="stats"></section><div class="layout" id="parkingLayout"><section class="panel"><div class="top"><h2 id="maptitle">Property overview</h2><button class="link hidden" id="back">← Property overview</button></div><p class="note" id="mapnote">Select a lot from the map or the cards above.</p><div id="mapview" class="overview"><img src="IMG_0471.jpeg" alt="User-provided property overview diagram"><button class="pin" style="left:49%;top:10%" data-lot="100">Lot 100</button><button class="pin" style="left:14%;top:40%" data-lot="200">Lot 200A</button><button class="pin" style="left:13%;top:60%" data-lot="300">Lot 300</button><button class="pin" style="left:15%;top:73%" data-lot="400">Lot 200B</button><button class="pin" style="left:48%;top:76%" data-lot="500">Lot 400</button></div><div id="diagramScroller" class="diagramScroller hidden" aria-label="Interactive parking map"><div class="diagramCanvas" id="diagramCanvas"><img class="diagram" id="lotimg" alt="Parking lot detail diagram"><svg id="spotOverlay" viewBox="0 0 1024 1448" preserveAspectRatio="none" aria-label="Clickable parking stalls"></svg></div></div><div class="mapControls hidden" id="zoomControls">
 <button id="returnOverview" type="button" class="navButton">← Overall Diagram</button><div class="zoomControls"><button id="zoomOut" type="button" title="Zoom out">−</button><button id="zoomReset" type="button" title="Fit diagram">Fit</button><button id="zoomIn" type="button" title="Zoom in">+</button></div>
 <button id="downloadLot" class="navButton">Print Parking Map</button><button id="settingsTab" class="navButton" title="Open layout settings">⚙ Settings</button></div><section id="settingsPanel" class="panel hidden"><div class="top"><h2>Settings · Layout editor</h2><button id="closeSettings" class="navButton">Close</button></div><p class="note">Select a lot, then turn on editing to drag, resize, rename or set the type of its spaces. Click Save Changes to store edits in Supabase.</p><div id="settingsControls"><div class="toolbar hidden" id="editToolbar"><button id="editMode">Edit Layout: Off</button><label class="snapToggle"><input id="snapToggle" type="checkbox" checked> Full row / column snapping</label><button id="saveLayout" class="saveLayoutButton">✓ Save Changes</button><button id="resetLot">Reset Lot Positions</button><button id="exportData">Export Backup</button><button id="importData">Import Backup</button><input id="importFile" type="file" accept="application/json" class="hidden"><span class="editHint" id="editHint"></span></div></div><div class="settingsNav"><button id="settingsOverview" class="navButton">← Property overview</button></div><div id="settingsSections"><h3>Parking sections</h3><div id="settingsSubzones" class="subzones"></div></div></section><p class="hint">Original diagrams are displayed without modification. Gray and hatched regions are not selectable parking spots. The full diagram fits with a small margin so border spaces remain visible.</p></section><section class="panel"><h2 id="sidetitle">Explore the parking lots</h2><p class="muted" id="sidedesc">Choose a lot to view its sections and temporary clickable space IDs.</p><div class="legend"><span><i class="dot" style="background:#239965"></i>Green = Available</span><span><i class="dot" style="background:#2563eb"></i>Blue = Handicap</span><span><i class="dot" style="background:#9333ea"></i>Purple = Visitor</span><span><i class="dot" style="background:#f59e0b"></i>Orange = Reserved</span><span><i class="dot" style="background:#facc15"></i>Yellow = Pending Request</span><span><i class="dot" style="background:#c53b4d"></i>Red border = Unavailable</span></div><div class="summary" id="availabilitySummary"></div><div id="subzones" class="subzones hidden"></div><div id="spotlist" class="spots hidden"></div><div class="toast" id="toast"></div><div class="detail" id="detail">Select a lot to get started.</div><p class="hint">The semi-transparent squares sit directly over the reference diagram. Tap a square to see its ID and change its status. Positions are an initial alignment for review, not a verified survey. Changes are saved to Supabase through the main staff dashboard when you click Save Changes.</p></section></div></main><script>
 const lots={100:{image:'IMG_0475.jpeg',sections:[['Left',14],['Right',10]]},200:{image:'IMG_0472.jpeg',sections:[['Left',24],['Right',23]]},300:{image:'IMG_0474.jpeg',sections:[['Side street',18]]},400:{image:'IMG_0474.jpeg',sections:[['Left',22],['Right',20]]},500:{image:'IMG_0473.jpeg',sections:[['Left',35],['Middle A',38],['Middle B',38],['Right',36]]}};
@@ -133,6 +133,7 @@ unavailable={};
 const $=id=>document.getElementById(id);
 const storeKey='jericho-editable-278-v1';let records={},positions={},spotNames={},spotTypes={},editMode=false,settingsOpen=false;
 records={};positions={};spotNames={};
+let oldSpaceNumbers={}, oldNumberDrafts=new Map(), oldNumberPending=new Set();
 function saveAll(){if(window.jerichoRole==='manager')window.jerichoDirty=true;}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function notify(msg){$('toast').textContent=msg}
@@ -143,6 +144,7 @@ const validSpotTypes=['standard','handicap','visitor','reserved'];
 function spotType(id){return validSpotTypes.includes(spotTypes[id])?spotTypes[id]:'standard'}
 function spotTypeLabel(id){return {standard:'Standard',handicap:'Handicap Accessible',visitor:'Visitor',reserved:'Reserved'}[spotType(id)]}
 function displayName(id){return spotNames[id]||id}
+function oldNumber(id){return oldSpaceNumbers[id]||''}
 function getGeometry(id,defaultGeometry){return positions[id]||defaultGeometry}
 
 function idsFor(k){return lots[k].sections.flatMap(([name,n])=>Array.from({length:n},(_,i)=>`${k}-${abbrev[name]}${String(i+1).padStart(2,'0')}`))}
@@ -155,7 +157,8 @@ function renderDetail(){
  const [name,count]=lots[selected].sections[section];
  if(!spot){$('detail').innerHTML=`<strong>${esc(name)}</strong><p>${count} parking spaces. Click a square on the map to view the occupant or create a request.</p>`;return}
  const r=records[spot],state=recordStatus(spot);
- const header=`<strong>Space ${esc(displayName(spot))}</strong><span class='muted'> · ${esc(spot)}</span><p>Type: <strong>${spotTypeLabel(spot)}</strong></p><p>Status: <strong style="color:${state==='Available'?'#82e9b1':'#ff9aa7'}">${state}</strong></p>`;
+ const oldRef=window.jerichoRole==='manager'?`<div style="margin:12px 0;padding-bottom:12px;border-bottom:1px solid #d6e0ec"><label for="oldSpaceNumber">Old space number (reference)</label><input id="oldSpaceNumber" maxlength="50" autocomplete="off" value="${esc(oldNumberDrafts.has(spot)?oldNumberDrafts.get(spot):oldNumber(spot))}" placeholder="Enter previous space number" ${oldNumberPending.has(spot)?'disabled':''}><button type="button" id="saveOldNumber" style="margin-top:8px" ${oldNumberPending.has(spot)?'disabled':''}>${oldNumberPending.has(spot)?'Saving…':'Save Old Number'}</button></div>`:`<p>Old space number: <strong>${esc(oldNumber(spot)||'—')}</strong></p>`;
+ const header=`<strong>Space ${esc(displayName(spot))}</strong><span class='muted'> · ${esc(spot)}</span>${oldRef}<p>Type: <strong>${spotTypeLabel(spot)}</strong></p><p>Status: <strong style="color:${state==='Available'?'#82e9b1':'#ff9aa7'}">${state}</strong></p>`;
  if(editMode){
  const g=positions[spot]||createGeometry(selected).find(v=>v.id===spot);
  $('detail').innerHTML=header+`<p class="editHint">Drag the square directly on the map to position it. Use the buttons below to resize it.</p>
@@ -194,6 +197,20 @@ function renderDetail(){
  $('newRequest').onclick=()=>{$('requestForm').innerHTML=`<form id="requestFields"><label>Resident name<input id="residentName" required maxlength="100" autocomplete="off"></label><label>Apartment number<input id="apartment" required maxlength="30" autocomplete="off"></label><label>License plate<input id="plate" required maxlength="30" autocomplete="off"></label><label>Sticker #<input id="stickerNumber" required maxlength="50" autocomplete="off"></label><label>Request notes (optional)<input id="requestNotes" maxlength="200"></label><p><button type="submit" class="success">Submit Request</button></p></form>`;$('requestFields').onsubmit=e=>{e.preventDefault();const name=$('residentName').value.trim(),apartment=$('apartment').value.trim(),plate=$('plate').value.trim().toUpperCase(),sticker=$('stickerNumber').value.trim(),notes=$('requestNotes').value.trim();if(!name||!apartment||!plate||!sticker)return alert('Resident name, apartment, license plate, and Sticker # are required.');const duplicate=Object.entries(records).find(([id,r])=>id!==spot&&(r.plate.toUpperCase()===plate||(r.name.toLowerCase()===name.toLowerCase()&&r.apartment.toLowerCase()===apartment.toLowerCase())));if(duplicate)return alert('This license plate or resident/apartment already has a preview request at '+duplicate[0]);if(!window.jerichoRole)return notify('Please sign in through the main website first.');requestSubmitting=true;const submitButton=$('requestFields').querySelector('button[type=submit]');submitButton.disabled=true;submitButton.textContent='Submitting…';window.parent.postMessage({kind:'jericho-create-request',spot,name,apartment,plate,sticker,notes},location.origin);notify('Submitting request…')};};
 }
 
+
+// Reference edits are separate from layout changes and resident requests.
+$('detail').addEventListener('input',e=>{
+ if(e.target.id==='oldSpaceNumber'&&spot)oldNumberDrafts.set(spot,e.target.value);
+});
+$('detail').addEventListener('click',e=>{
+ if(e.target.id!=='saveOldNumber'||!spot||window.jerichoRole!=='manager'||oldNumberPending.has(spot))return;
+ const value=$('oldSpaceNumber').value.trim();
+ oldNumberDrafts.set(spot,value);
+ oldNumberPending.add(spot);
+ $('oldSpaceNumber').disabled=true;
+ e.target.disabled=true;e.target.textContent='Saving…';
+ window.parent.postMessage({kind:'jericho-save-old-number',spot,value},location.origin);
+});
 
 // Coordinates are calibrated to the user-provided reference sheets (1024 x 1448).
 // Each translucent rectangle is independently clickable; these are preview alignments.
@@ -357,15 +374,15 @@ $('searchTab').onclick=()=>{$('searchPanel').classList.toggle('hidden');showSett
 $('closeSearch').onclick=()=>$('searchPanel').classList.add('hidden');
 function renderSearch(){
  const q=$('searchInput').value.trim().toLowerCase(),results=$('searchResults');
- if(!q){results.innerHTML='<p class="note">Start typing a name, apartment, plate, or spot label.</p>';return}
+ if(!q){results.innerHTML='<p class="note">Start typing a current or old space number, name, apartment, plate, or sticker.</p>';return}
  const ids=Object.keys(lots).flatMap(idsFor);
  const found=ids.filter(id=>{
- const r=records[id]||{};
- return [displayName(id),id,'Lot '+lotName(id.split('-')[0]),r.name,r.apartment,r.plate,r.sticker].some(v=>String(v||'').toLowerCase().includes(q));
- }).slice(0,60);
+ const r=records[id]||(typeof pendingRequests[id]==='object'&&pendingRequests[id])||{};
+ return [displayName(id),oldNumber(id),id,'Lot '+lotName(id.split('-')[0]),r.name,r.apartment,r.plate,r.sticker].some(v=>String(v||'').toLowerCase().includes(q));
+ }).sort((a,b)=>Number(oldNumber(b).toLowerCase()===q)-Number(oldNumber(a).toLowerCase()===q));
  results.innerHTML=found.length?found.map(id=>{
- const r=records[id];
- return `<button class="searchResult" data-result="${esc(id)}"><strong>${esc(displayName(id))}</strong> · Lot ${esc(lotName(id.split('-')[0]))} · ${recordStatus(id)}<div class="muted">${r?esc(r.name)+' · Apt '+esc(r.apartment)+' · '+esc(r.plate)+(r.sticker?' · Sticker '+esc(r.sticker):''):'No resident recorded'}</div></button>`
+ const r=records[id]||(typeof pendingRequests[id]==='object'&&pendingRequests[id]);
+ return `<button class="searchResult" data-result="${esc(id)}"><strong>${esc(displayName(id))}</strong> · Lot ${esc(lotName(id.split('-')[0]))} · ${recordStatus(id)}${oldNumber(id)?'<div>Old space # '+esc(oldNumber(id))+'</div>':''}<div class="muted">${r?esc(r.name)+' · Apt '+esc(r.apartment)+' · '+esc(r.plate)+(r.sticker?' · Sticker '+esc(r.sticker):''):'No resident recorded'}</div></button>`
  }).join(''):'<p class="note">No matching spaces or residents found.</p>';
  results.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{
   const id=b.dataset.result,lot=id.split('-')[0];
@@ -389,7 +406,8 @@ window.addEventListener('message',e=>{
   window.jerichoRole=m.role==='manager'?'manager':'employee';
   // Preserve unsaved manager edits while background data refreshes.
   // Occupancy records can still refresh independently.
-  records=m.records||{};pendingRequests=m.pendingRequests||{};
+  records=m.records||{};pendingRequests=m.pendingRequests||{};oldSpaceNumbers=m.oldSpaceNumbers||{};
+   if(!$('searchPanel').classList.contains('hidden'))renderSearch();
   if(!window.jerichoDirty && !window.jerichoSaving){
    positions=m.positions||{};spotNames=m.spotNames||{};spotTypes=m.spotTypes||{};unavailable=m.unavailable||{};
   }
@@ -401,7 +419,7 @@ window.addEventListener('message',e=>{
   if(window.jerichoRole!=='manager'&&editMode)document.getElementById('editMode').click();
   // Background updates must not replace an open reservation form or erase typed values.
   // Refresh the availability counters without rebuilding the form.
-  if(selected && (document.getElementById('requestFields') || confirmedRequestSpot===spot)){
+  if(selected && (document.getElementById('requestFields') || confirmedRequestSpot===spot || document.activeElement?.id==='oldSpaceNumber')){
    renderStats();
   }else if(selected){
    renderSections();
@@ -409,7 +427,19 @@ window.addEventListener('message',e=>{
    renderStats();
   }
   if(!window.jerichoSaving && !window.jerichoDirty)window.jerichoDirty=false;
- }else if(m.kind==='jericho-result'){
+ }else if(m.kind==='jericho-old-number-result'){
+   const id=m.spot;
+   if(!oldNumberPending.has(id))return;
+   oldNumberPending.delete(id);
+   if(m.ok){oldNumberDrafts.delete(id);if(m.value)oldSpaceNumbers[id]=m.value;else delete oldSpaceNumbers[id];}
+   if(spot===id){
+    const input=$('oldSpaceNumber'),button=$('saveOldNumber');
+    if(input){input.disabled=false;if(m.ok)input.value=oldNumber(id);}
+    if(button){button.disabled=false;button.textContent='Save Old Number';}
+   }
+   if(!$('searchPanel').classList.contains('hidden'))renderSearch();
+   notify(m.message||'Old space number updated.');
+  }else if(m.kind==='jericho-result'){
   if(requestSubmitting){
    requestSubmitting=false;
    if(m.ok){
@@ -480,11 +510,11 @@ async function exportParkingRegister(){
  const buttons=[$('downloadLot'),$('downloadAllLots'),$('downloadRegister')];
  buttons.forEach(b=>b.disabled=true);
  try{
-  const rows=Object.keys(lots).flatMap(k=>idsFor(k).map(id=>({lot:lotName(k),label:displayName(id),status:recordStatus(id),type:spotTypeLabel(id),r:{...(records[id]||{}),...(typeof pendingRequests[id]==='object'&&pendingRequests[id]!==null?pendingRequests[id]:{})}})));
+  const rows=Object.keys(lots).flatMap(k=>idsFor(k).map(id=>({lot:lotName(k),label:displayName(id),old:oldNumber(id),status:recordStatus(id),type:spotTypeLabel(id),r:{...(records[id]||{}),...(typeof pendingRequests[id]==='object'&&pendingRequests[id]!==null?pendingRequests[id]:{})}})));
   const date=new Date().toLocaleString();
   if(!window.jspdf)await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js';script.onload=resolve;script.onerror=()=>reject(Error('PDF library could not load'));document.head.appendChild(script)});
   const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'letter'});
-  const widths=[20,32,33,37,48,22,34,29], headers=['Lot','Parking #','Availability','Space type','Resident','Apt #','License plate','Sticker #'];
+  const widths=[15,28,24,31,32,43,18,32,31], headers=['Lot','Parking #','Old space #','Availability','Space type','Resident','Apt #','License plate','Sticker #'];
   const count=status=>rows.filter(r=>r.status===status).length;
   let y=0,page=0;
   function newPage(){
@@ -498,7 +528,7 @@ async function exportParkingRegister(){
   }
   newPage();
   rows.forEach((a,n)=>{
-   const r=a.r, vals=[a.lot,a.label,a.status,a.type,r.name||r.resident_name,r.apartment||r.apartment_number,r.plate||r.license_plate,r.sticker||r.sticker_number];
+   const r=a.r, vals=[a.lot,a.label,a.old,a.status,a.type,r.name||r.resident_name,r.apartment||r.apartment_number,r.plate||r.license_plate,r.sticker||r.sticker_number];
    pdf.setFontSize(8);const lines=vals.map((v,j)=>pdf.splitTextToSize(String(v||'-'),widths[j]-4));
    const h=Math.max(7,...lines.map(l=>l.length*3.5+3));if(y+h>195)newPage();
    let x=12;pdf.setFontSize(8);
