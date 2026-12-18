@@ -266,13 +266,13 @@ const jerichoFrame=$('parkingLayoutsFrame');
 async function sendJerichoState(){
  if(!staff()||!jerichoFrame.contentWindow)return;
  const [sr,rr]=await Promise.all([
-  client.from('jericho_spaces').select('id,display_name,geometry,unavailable,spot_type'),
+  client.from('jericho_spaces').select('id,display_name,geometry,unavailable,spot_type,old_space_number'),
   client.from('jericho_requests').select('spot_id,resident_name,apartment_number,license_plate,sticker_number,vehicle_make,vehicle_model,vehicle_year,vehicle_color,sticker_issued_at,sticker_issued_by,notes,status').in('status',['pending','approved'])]);
- if(sr.error||rr.error){toast('Run 04_jericho_278_migration.sql in Supabase before using the new map: '+(sr.error?.message||rr.error?.message),true);return}
- const positions={},spotNames={},spotTypes={},unavailable={},records={},pendingRequests={};
- for(const s of sr.data||[]){if(s.geometry&&Object.keys(s.geometry).length===4)positions[s.id]=s.geometry;if(s.display_name!==s.id)spotNames[s.id]=s.display_name;if(s.spot_type&&s.spot_type!=='standard')spotTypes[s.id]=s.spot_type;if(s.unavailable)unavailable[s.id]=true}
+ if(sr.error||rr.error){toast('Check that the parking database migrations, including 08_add_old_space_number.sql, have been applied: '+(sr.error?.message||rr.error?.message),true);return}
+ const positions={},spotNames={},spotTypes={},unavailable={},records={},pendingRequests={},oldSpaceNumbers={};
+ for(const s of sr.data||[]){if(s.geometry&&Object.keys(s.geometry).length===4)positions[s.id]=s.geometry;if(s.display_name!==s.id)spotNames[s.id]=s.display_name;if(s.spot_type&&s.spot_type!=='standard')spotTypes[s.id]=s.spot_type;if(s.unavailable)unavailable[s.id]=true;if(s.old_space_number)oldSpaceNumbers[s.id]=s.old_space_number}
  for(const r of rr.data||[]){if(r.status==='approved')records[r.spot_id]={name:r.resident_name,apartment:r.apartment_number,plate:r.license_plate,sticker:r.sticker_number,vehicleMake:r.vehicle_make,vehicleModel:r.vehicle_model,vehicleYear:r.vehicle_year,vehicleColor:r.vehicle_color,stickerIssuedAt:r.sticker_issued_at,notes:r.notes,requestStatus:r.status};else if(r.status==='pending')pendingRequests[r.spot_id]={name:r.resident_name,apartment:r.apartment_number,plate:r.license_plate,sticker:r.sticker_number,vehicleMake:r.vehicle_make,vehicleModel:r.vehicle_model,vehicleYear:r.vehicle_year,vehicleColor:r.vehicle_color,stickerIssuedAt:r.sticker_issued_at,notes:r.notes,requestStatus:r.status};}
- jerichoFrame.contentWindow.postMessage({kind:'jericho-state',role:profile.role,positions,spotNames,spotTypes,unavailable,records,pendingRequests},location.origin);
+ jerichoFrame.contentWindow.postMessage({kind:'jericho-state',role:profile.role,positions,spotNames,spotTypes,unavailable,records,pendingRequests,oldSpaceNumbers},location.origin);
 }
 window.addEventListener('message',async e=>{
  if(e.origin!==location.origin||e.source!==jerichoFrame.contentWindow||!staff())return;
@@ -280,6 +280,21 @@ window.addEventListener('message',async e=>{
  if(m.kind==='jericho-ready'||m.kind==='jericho-refresh'){await sendJerichoState();return}
  const reply=(ok,message)=>jerichoFrame.contentWindow?.postMessage({kind:'jericho-result',ok,message},location.origin);
  if(m.kind==='jericho-edit-resident'){if(!manager())return;const {data,error}=await client.from('jericho_requests').select('*').eq('spot_id',String(m.spot)).eq('status','approved').single();if(error)return toast(error.message,true);return editJerichoRecord(data,async()=>{if(view==='active')await loadActiveJerichoAssignments()});}
+ if(m.kind==='jericho-save-old-number'){
+  const id=String(m.spot||'');
+  const result=(ok,message,value)=>jerichoFrame.contentWindow?.postMessage({kind:'jericho-old-number-result',spot:id,ok,message,value},location.origin);
+  if(!manager())return result(false,'Only managers can edit old space numbers.');
+  if(!/^(100|200|300|400|500)-(L|R|MA|MB|S)[0-9]{2}$/.test(id))return result(false,'Invalid parking space.');
+  if(typeof m.value!=='string'||m.value.trim().length>50)return result(false,'Old space number must be 50 characters or fewer.');
+  const value=m.value.trim()||null;
+  try{
+   const {data,error}=await client.from('jericho_spaces').update({old_space_number:value}).eq('id',id).select('id,old_space_number').single();
+   if(error||!data)return result(false,'Could not save old space number: '+(error?.message||'Space not found.'));
+   result(true,'Old space number saved.',data.old_space_number||'');
+   await sendJerichoState();
+  }catch(err){result(false,'Could not save old space number: '+err.message);}
+  return;
+ }
   if(m.kind==='jericho-save-layout'){
   if(!manager())return reply(false,'Only managers can save layouts.');
   const positions=m.positions||{},names=m.spotNames||{},types=m.spotTypes||{},unavailable=m.unavailable||{};
