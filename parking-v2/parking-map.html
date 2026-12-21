@@ -512,7 +512,11 @@ async function exportParkingRegister(){
  const buttons=[$('downloadLot'),$('downloadAllLots'),$('downloadRegister')];
  buttons.forEach(b=>b.disabled=true);
  try{
-  const rows=Object.keys(lots).sort((a,b)=>lotName(a).localeCompare(lotName(b),undefined,{numeric:true})).flatMap(k=>idsFor(k).filter(isOccupied).map(id=>({lot:lotName(k),label:displayName(id),r:records[id]})).sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true})));
+  const rows=Object.keys(lots).sort((a,b)=>lotName(a).localeCompare(lotName(b),undefined,{numeric:true})).flatMap(k=>idsFor(k).filter(isOccupied).map(id=>({lot:lotName(k),label:displayName(id),r:records[id]})) ).sort((a,b)=>{
+   const aptA=String(a.r.apartment||a.r.apartment_number||'').trim();
+   const aptB=String(b.r.apartment||b.r.apartment_number||'').trim();
+   return Number(!aptA)-Number(!aptB)||aptA.localeCompare(aptB,undefined,{numeric:true,sensitivity:'base'})||a.lot.localeCompare(b.lot,undefined,{numeric:true})||a.label.localeCompare(b.label,undefined,{numeric:true});
+  });
   const date=new Date().toLocaleString();
   if(!window.jspdf)await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js';script.onload=resolve;script.onerror=()=>reject(Error('PDF library could not load'));document.head.appendChild(script)});
   const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'letter'});
