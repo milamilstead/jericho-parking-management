@@ -508,35 +508,37 @@ $('downloadAllLots').onclick=()=>exportLotsPDF(Object.keys(lots));
 
 async function exportParkingRegister(){
  if(!window.jerichoRole)return;
+ if(window.jerichoDirty||window.jerichoSaving)return notify("Save your layout changes before printing.");
  const buttons=[$('downloadLot'),$('downloadAllLots'),$('downloadRegister')];
  buttons.forEach(b=>b.disabled=true);
  try{
-  const rows=Object.keys(lots).flatMap(k=>idsFor(k).map(id=>({lot:lotName(k),label:displayName(id),old:oldNumber(id),status:recordStatus(id),type:spotTypeLabel(id),r:{...(records[id]||{}),...(typeof pendingRequests[id]==='object'&&pendingRequests[id]!==null?pendingRequests[id]:{})}})));
+  const rows=Object.keys(lots).sort((a,b)=>lotName(a).localeCompare(lotName(b),undefined,{numeric:true})).flatMap(k=>idsFor(k).filter(isOccupied).map(id=>({lot:lotName(k),label:displayName(id),r:records[id]})).sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true})));
   const date=new Date().toLocaleString();
   if(!window.jspdf)await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js';script.onload=resolve;script.onerror=()=>reject(Error('PDF library could not load'));document.head.appendChild(script)});
   const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'letter'});
-  const widths=[15,28,24,31,32,43,18,32,31], headers=['Lot','Parking #','Old space #','Availability','Space type','Resident','Apt #','License plate','Sticker #'];
-  const count=status=>rows.filter(r=>r.status===status).length;
+  const widths=[17,30,52,19,70,34,32], headers=['Lot','Parking #','Resident','Apt #','Vehicle','License plate','Sticker #'];
   let y=0,page=0;
   function newPage(){
    if(page++)pdf.addPage();
-   pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.setTextColor(25,55,95);pdf.text('Jericho Residences | Parking Register',12,15);
+   pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.setTextColor(25,55,95);pdf.text('Jericho Residences | Occupied Parking Register',12,15);
    pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text('Confidential staff use | Exported '+date,12,22);
-   pdf.text(`Total: ${rows.length}   |   Available: ${count('Available')}   |   Occupied: ${count('Occupied')}   |   Pending: ${count('Pending Request')}   |   Unavailable: ${count('Unavailable')}`,12,29);
+   pdf.text(`Occupied spaces: ${rows.length}`,12,29);
    y=35;let x=12;pdf.setFont('helvetica','bold');pdf.setFontSize(9);
    headers.forEach((h,j)=>{pdf.setFillColor(230,237,247);pdf.rect(x,y,widths[j],8,'F');pdf.text(h,x+2,y+5);x+=widths[j]});
    y+=8;pdf.setFont('helvetica','normal');pdf.setTextColor(30,40,55);
   }
   newPage();
   rows.forEach((a,n)=>{
-   const r=a.r, vals=[a.lot,a.label,a.old,a.status,a.type,r.name||r.resident_name,r.apartment||r.apartment_number,r.plate||r.license_plate,r.sticker||r.sticker_number];
+   const r=a.r, vals=[a.lot,a.label,r.name||r.resident_name,r.apartment||r.apartment_number,[r.vehicleYear||r.vehicle_year,r.vehicleMake||r.vehicle_make,r.vehicleModel||r.vehicle_model,r.vehicleColor||r.vehicle_color].filter(Boolean).join(" "),r.plate||r.license_plate,r.sticker||r.sticker_number];
    pdf.setFontSize(8);const lines=vals.map((v,j)=>pdf.splitTextToSize(String(v||'-'),widths[j]-4));
    const h=Math.max(7,...lines.map(l=>l.length*3.5+3));if(y+h>195)newPage();
    let x=12;pdf.setFontSize(8);
    lines.forEach((l,j)=>{pdf.setFillColor(...(n%2?[244,247,251]:[255,255,255]));pdf.rect(x,y,widths[j],h,'F');pdf.text(l,x+2,y+4);x+=widths[j]});y+=h;
   });
+  if(y+10>195)newPage();
+  pdf.setFont("helvetica","bold");pdf.setFontSize(10);pdf.text(`Total occupied spaces: ${rows.length}`,12,y+7);
   for(let i=1;i<=pdf.getNumberOfPages();i++){pdf.setPage(i);pdf.setFontSize(8);pdf.setTextColor(80,90,105);pdf.text('Missing fields shown as a dash. | Confidential staff use',12,207);pdf.text(`${i} / ${pdf.getNumberOfPages()}`,267,207,{align:'right'});}
-  pdf.save('Jericho-Parking-Register.pdf');
+  pdf.save('Jericho-Occupied-Parking-Register.pdf');
  }catch(e){alert('Parking register export failed: '+e.message)}finally{buttons.forEach(b=>b.disabled=false)}
 }
 $('downloadRegister').onclick=exportParkingRegister;
